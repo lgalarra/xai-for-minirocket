@@ -1,0 +1,14 @@
+# Keep the build context small: data and results are mounted at runtime.
+.git
+venv
+.venv*
+node_modules
+data
+output
+**/__pycache__
+**/.ipynb_checkpoints
+**/*.ipynb
+.idea
+.vscode
+experiments/*
+!experiments/exputils.py

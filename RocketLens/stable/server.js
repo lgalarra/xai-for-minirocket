@@ -43,7 +43,7 @@ if (!inProduction) {
 // <project-root>/predict_and_explain.py
 // <project-root>/GUI/{index.html, app.js, styles.css, server.js}
 const GUI_DIR = __dirname;
-const PROJECT_ROOT = path.resolve(__dirname, "..");
+const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
 // Serve GUI assets (index.html, app.js, styles.css, etc.)
 app.use(express.static(GUI_DIR));
