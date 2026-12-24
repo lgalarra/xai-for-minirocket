@@ -6,6 +6,13 @@ for MiniROCKET. It compares the proposed back-propagated explanations with
 end-to-end explanations, fixed-segment explanations (called LEFTIST in the
 paper), TSHAP, and an LRP-style back-propagation variant.
 
+## RocketLens (web GUI)
+
+RocketLens, the interactive explorer in [`RocketLens/`](./RocketLens), runs in a
+single Docker container: `cp .env.example .env && docker compose up -d --build`,
+then open <http://localhost:3000>. See [DEPLOY.md](./DEPLOY.md) for server
+deployment (requirements, data to copy, nginx/HTTPS, troubleshooting).
+
 ## Reproducing the experiments
 
 ### Reproducibility status

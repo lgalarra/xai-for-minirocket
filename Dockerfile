@@ -1,8 +1,9 @@
 # RocketLens: Node/Express GUI + Python explanation backend in one image.
 #
-#   docker compose up --build        -> http://localhost:3000
+#   docker compose up -d --build     -> http://localhost:3000
 #
-# data/ and output/ are mounted as volumes (see docker-compose.yml), not baked in.
+# data/, output/ and experiments/data/ are mounted as volumes (see
+# docker-compose.yml), not baked in. Deployment guide: DEPLOY.md
 
 # --- Stage 1: fetch the only Node dependency (express) ----------------------
 FROM node:22-bookworm-slim AS node-deps
@@ -54,5 +55,11 @@ COPY RocketLens/ RocketLens/
 RUN mkdir -p /app/data /app/output /app/experiments/data \
  && chmod -R a+rwX /usr/local/lib/python3.11/site-packages/sktime/datasets/local_data
 
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod 755 /usr/local/bin/docker-entrypoint.sh
+
 EXPOSE 3000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:3000/rocketlens-config.js').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["node", "RocketLens/server.js"]

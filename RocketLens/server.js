@@ -45,6 +45,13 @@ if (!inProduction) {
 const GUI_DIR = __dirname;
 const PROJECT_ROOT = path.resolve(__dirname, "..");
 
+// Tells the front end it is served by this server, so it calls the API on its
+// own origin (works on any host port or behind a reverse proxy).
+app.get("/rocketlens-config.js", (req, res) => {
+  res.type("application/javascript").set("Cache-Control", "no-store")
+    .send("window.ROCKETLENS_SERVED_BY_API = true;\n");
+});
+
 // Serve GUI assets (index.html, app.js, styles.css, etc.)
 app.use(express.static(GUI_DIR, {
   setHeaders(res, filePath) {

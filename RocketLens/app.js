@@ -31,7 +31,15 @@
   }
   const inProduction = window.inProduction;
 
-  const API_ORIGIN = inProduction ? "" : `http://localhost:${PORT}`;
+  // Pages served by server.js load /rocketlens-config.js, which sets
+  // ROCKETLENS_SERVED_BY_API; API calls then go to the page's own origin, whatever
+  // host/port it was opened on (Docker host port, reverse proxy, SSH tunnel...).
+  // Otherwise (e.g. VS Code Live Server during development) fall back to the
+  // API server on localhost:PORT, or to window.ROCKETLENS_API_ORIGIN if set.
+  const servedByApi = window.ROCKETLENS_SERVED_BY_API === true;
+  const API_ORIGIN = (typeof window.ROCKETLENS_API_ORIGIN === 'string')
+    ? window.ROCKETLENS_API_ORIGIN
+    : ((inProduction || servedByApi) ? "" : `http://localhost:${PORT}`);
 
   console.log(API_ORIGIN);
 

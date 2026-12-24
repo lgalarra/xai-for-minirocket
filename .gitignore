@@ -15,3 +15,4 @@ node_modules/
 **/.ipynb_checkpoints
 .idea/
 .venv311/
+.env

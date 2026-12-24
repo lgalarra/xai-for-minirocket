@@ -12,3 +12,6 @@ output
 .vscode
 experiments/*
 !experiments/exputils.py
+.env
+.env.example
+DEPLOY.md
